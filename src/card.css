@@ -54,7 +54,7 @@ body {
     linear-gradient(165deg, #FFFFFF 0%, #F6FBFD 55%, #EAF3FA 100%);
 }
 
-.backdrop-blob { position: absolute; border-radius: 50%; filter: blur(16px); }
+.backdrop-blob { position: absolute; border-radius: 50%; }
 
 .backdrop-blob--one {
   width: 400px;
@@ -126,6 +126,7 @@ body {
   inset: 0;
   transform: rotate(var(--tilt-normal, -2deg));
   transform-origin: center center;
+  will-change: transform;
   transition: transform 0.65s var(--ease);
 }
 
@@ -207,7 +208,8 @@ body {
   background: #FFFFFF;
   box-shadow: 0 14px 30px rgba(3, 35, 76, 0.12);
   transform-origin: center bottom;
-  transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease);
+  will-change: transform;
+  transition: transform 0.7s var(--ease);
 }
 
 .portrait-back {
@@ -240,9 +242,9 @@ body {
   height: 100%;
   object-fit: contain;
   object-position: center top;
-  filter: drop-shadow(0 12px 20px rgba(3, 35, 76, 0.22));
   transform-origin: center bottom;
-  transition: transform 0.7s var(--ease), filter 0.7s var(--ease);
+  will-change: transform;
+  transition: transform 0.7s var(--ease);
 }
 
 /* ---------- Footer ---------- */
@@ -317,7 +319,7 @@ body {
   border-radius: 18px 0 18px 0;
   opacity: 0;
   transform: translateX(-196px);
-  transition: transform 0.62s var(--ease), opacity 0.42s ease-out, box-shadow 0.62s var(--ease);
+  transition: transform 0.62s var(--ease), opacity 0.42s ease-out;
   box-shadow: 0 14px 30px rgba(3, 35, 76, 0.16);
 }
 
@@ -372,7 +374,6 @@ body {
 
 .showcase:is(.is-active, :hover, :focus-within) .portrait-photo {
   transform: scale(1.32);
-  filter: drop-shadow(0 20px 30px rgba(3, 35, 76, 0.28));
 }
 
 .showcase:is(.is-active, :hover, :focus-within) .portrait-back--teal {

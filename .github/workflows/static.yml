@@ -1,4 +1,4 @@
-# Deploy the member card (card.html) to GitHub Pages
+# Deploy the member card (index.html) to GitHub Pages
 name: Deploy member card to Pages
 
 on:
@@ -34,9 +34,6 @@ jobs:
         uses: actions/configure-pages@v5
 
       # GitHub Pages serves index.html at the site root.
-      # Use card.html as the homepage without renaming the source file.
-      - name: Use card.html as index.html
-        run: cp card.html index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

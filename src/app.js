@@ -5,8 +5,8 @@ const PROFILE = {
 
 const LINKS = [
   {
-    title: "Telegram",
-    url: "https://t.me/inovaiclub",
+    title: "InovAI community",
+    url: "https://t.me/+FB1_2awb3F1jZTlk",
     icon: "telegram",
     color: "#229ed9"
   },
@@ -18,8 +18,8 @@ const LINKS = [
     color: "#2581C4"
   },
   {
-    title: "Instagram",
-    url: "https://instagram.com/inovaiclub",
+    title: "Inovia.club",
+    url: "https://www.instagram.com/inovia.club?fqnt=MW51dnhnY244MHlleQ==",
     icon: "instagram",
     color: "#e1306c"
   }

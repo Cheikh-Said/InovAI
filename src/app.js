@@ -10,13 +10,13 @@ const LINKS = [
     icon: "telegram",
     color: "#229ed9"
   },
-  // {
-  //   title: "Google Form",
-  //   url: "https://docs.google.com/forms/d/your-form-id/edit",
-  //   sub: "forms.google.com/inovai",
-  //   icon: "form",
-  //   color: "#2581C4"
-  // },
+  {
+    title: "our InovAi Community",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLScEZzH-K4guWExctiLdPd-GULxkPhm7IwkJN7qjQK_KO3QSlA/viewform?usp=dialog",
+    sub: "forms.google.com/inovai",
+    icon: "form",
+    color: "#2581C4"
+  },
   {
     title: "Inovia.club",
     url: "https://www.instagram.com/inovia.club?fqnt=MW51dnhnY244MHlleQ==",

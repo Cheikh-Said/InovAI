@@ -100,12 +100,45 @@ body {
   padding: 64px 24px;
 }
 
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 70px 110px;
+}
+
 .showcase {
   position: relative;
   width: clamp(258px, 74vw, 322px);
   aspect-ratio: 322 / 440;
   outline: none;
-  cursor: default;
+  cursor: pointer;
+  transition: filter 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+/* Clicked card: centred, blurred page behind it */
+.showcase.is-focused {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Header and social row belong only to the picked card */
+.showcase.is-focused .masthead,
+.showcase.is-focused .social-row {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.has-focused-card .backdrop { filter: blur(12px); }
+
+body.has-focused-card .card-grid > .showcase:not(.is-focused) {
+  filter: blur(10px);
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 .hint {
@@ -139,6 +172,9 @@ body {
   top: 0;
   left: 0;
   right: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease-out;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -233,6 +269,11 @@ body {
   box-shadow: 0 14px 26px rgba(6, 42, 82, 0.24);
 }
 
+.portrait-photo--hover {
+  opacity: 0;
+  transition: transform 0.7s var(--ease), opacity 0.3s ease-out;
+}
+
 .portrait-photo {
   position: absolute;
   z-index: 2;
@@ -241,10 +282,10 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center top;
+  object-position: center bottom;
   transform-origin: center bottom;
   will-change: transform;
-  transition: transform 0.7s var(--ease);
+  transition: transform 0.7s var(--ease), opacity 0.3s ease-out;
 }
 
 /* ---------- Footer ---------- */
@@ -254,6 +295,9 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease-out;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -300,28 +344,61 @@ body {
 .member-panels {
   position: absolute;
   z-index: 1;
-  top: 50%;
-  left: calc(50% + 172px);
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  width: 206px;
+  inset: 0;
   pointer-events: none;
 }
 
 .panel {
+  /* Layout variants are set with a .layout-* class on .showcase (see JS) */
+  --hidden: translate(-196px, -50%);
+  --shown: translate(0, -50%);
+  position: absolute;
+  left: calc(50% + 172px);
+  top: 50%;
   display: flex;
   align-items: center;
   gap: 11px;
+  width: 206px;
   min-height: 74px;
   padding: 13px 14px;
   border-radius: 18px 0 18px 0;
   opacity: 0;
-  transform: translateX(-196px);
+  transform: var(--hidden);
   transition: transform 0.62s var(--ease), opacity 0.42s ease-out;
   box-shadow: 0 14px 30px rgba(3, 35, 76, 0.16);
 }
+
+.panel--name { top: 50%; }
+.panel--role { top: calc(50% + 92px); }
+
+/* LR = name on the left, role on the right */
+.layout-LR .panel--name {
+  top: 50%;
+  left: auto;
+  right: calc(50% + 172px);
+  --hidden: translate(196px, -50%);
+  --shown: translate(0, -50%);
+  border-radius: 0 18px 0 18px;
+}
+
+/* L / R = both panels on the right side */
+.layout-L .panel,
+.layout-R .panel { left: calc(50% + 172px); }
+
+/* U = both panels above */
+.layout-U .panel { top: -20px; width: 180px; --hidden: translateY(-40px); --shown: translateY(0); }
+.layout-U .panel--name { right: calc(50% + 10px); left: auto; }
+.layout-U .panel--role { right: auto; left: calc(50% + 10px); }
+
+/* D = both panels below */
+.layout-D .panel { top: auto; bottom: -20px; width: 180px; --hidden: translateY(40px); --shown: translateY(0); }
+.layout-D .panel--name { right: calc(50% + 10px); left: auto; }
+.layout-D .panel--role { right: auto; left: calc(50% + 10px); }
+
+/* UD = name above, role below */
+.layout-UD .panel { left: 50%; width: 206px; --hidden: translate(-50%, -40px); --shown: translate(-50%, 0); }
+.layout-UD .panel--name { top: -20px; transform: translate(-50%, -40px); }
+.layout-UD .panel--role { bottom: -20px; top: auto; --hidden: translate(-50%, 40px); --shown: translate(-50%, 0); }
 
 .panel--name {
   color: #FFFFFF;
@@ -358,74 +435,102 @@ body {
 
 /* ---------- Hover / keyboard focus ---------- */
 
-.showcase:is(.is-active, :hover, :focus-within) .scene {
+.showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .scene {
   transform: rotate(var(--tilt-hover, 2.5deg));
 }
 
-.showcase:is(.is-active, :hover, :focus-within) .portrait::after {
+.showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .portrait::after {
   opacity: 0;
   transform: scale(1.14);
 }
 
-.showcase:is(.is-active, :hover, :focus-within) .photo-plate {
+.showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .photo-plate {
   transform: scale(1.14);
   box-shadow: 0 22px 42px rgba(3, 35, 76, 0.2);
 }
 
-.showcase:is(.is-active, :hover, :focus-within) .portrait-photo {
+.showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .portrait-photo {
   transform: scale(1.32);
 }
 
-.showcase:is(.is-active, :hover, :focus-within) .portrait-back--teal {
+.showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .portrait-photo--hover {
+  opacity: 1;
+  /* Source images are full-body, so scale them up to match the original framing */
+  transform: scale(1.95);
+}
+
+.showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .portrait-photo:not(.portrait-photo--hover) {
+  opacity: 0;
+}
+
+.showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .portrait-back--teal {
   opacity: 1;
   transform: rotate(11deg) translate(14px, 2px) scale(1.04);
 }
 
-.showcase:is(.is-active, :hover, :focus-within) .portrait-back--navy {
+.showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .portrait-back--navy {
   opacity: 1;
   transform: rotate(-12deg) translate(-14px, 6px) scale(1.04);
 }
 
-.showcase:is(.is-active, :hover, :focus-within) .spark--one {
+.showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .spark--one {
   opacity: 1;
   transform: translate(6px, -10px) rotate(25deg) scale(1);
 }
 
-.showcase:is(.is-active, :hover, :focus-within) .spark--two {
+.showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .spark--two {
   opacity: 0.75;
   transform: translate(-6px, 8px) rotate(-25deg) scale(1);
 }
 
-.showcase:is(.is-active, :hover, :focus-within) .panel {
+.showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .panel {
   opacity: 1;
-  transform: translateX(0);
+  transform: var(--shown);
 }
 
 .showcase:focus-visible { outline: 2px solid var(--accent); outline-offset: 12px; border-radius: 8px; }
+
+/* ---------- Config-driven offsets (createCard) ---------- */
+
+/* R / L / LR: pixel values are vertical offsets */
+.card-custom .panel--name { top: calc(50% + var(--name-y, 0px)); }
+.card-custom .panel--role { top: calc(50% + var(--role-y, 92px)); }
+
+/* U / D / UD: pixel values are horizontal offsets */
+.card-custom.layout-U .panel--name,
+.card-custom.layout-D .panel--name,
+.card-custom.layout-UD .panel--name {
+  left: calc(50% + var(--name-x, -90px));
+  right: auto;
+}
+
+.card-custom.layout-U .panel--role,
+.card-custom.layout-D .panel--role,
+.card-custom.layout-UD .panel--role {
+  left: calc(50% + var(--role-x, 90px));
+  right: auto;
+}
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 720px) {
   .stage { gap: 22px; padding: 48px 18px 190px; }
 
-  .member-panels {
+  .panel {
+    --hidden: translateY(26px);
+    --shown: translateY(0);
     top: auto;
     bottom: -150px;
     left: 50%;
-    transform: translateX(-50%);
-    width: min(100%, 330px);
-    flex-direction: row;
-    gap: 10px;
-  }
-
-  .panel {
-    flex: 1 1 0;
-    min-width: 0;
+    right: auto;
+    width: min(48%, 160px);
     min-height: 68px;
     padding: 10px;
     gap: 8px;
-    transform: translateY(26px);
   }
+
+  .panel--name { right: calc(50% + 5px); left: auto; }
+  .panel--role { right: auto; left: calc(50% + 5px); }
 
   .panel-icon { width: 34px; height: 34px; }
   .panel-icon svg { width: 17px; height: 17px; }
@@ -433,7 +538,17 @@ body {
   .panel-text > span { font-size: 0.68rem; }
   .panel-text--role strong { font-size: 0.86rem; }
 
-  .showcase:is(.is-active, :hover, :focus-within) .panel { transform: translateY(0); }
+  .showcase:is(.is-focused:hover, .is-focused:focus-visible, .is-active) .panel { transform: var(--shown); }
+
+  /* Small screens: config offsets stay, but panels move below the photo */
+  .card-custom .panel {
+    top: auto !important;
+    bottom: -150px !important;
+    left: calc(50% + 5px) !important;
+    right: auto !important;
+  }
+
+  .card-custom .panel--name { right: calc(50% + 5px) !important; left: auto !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

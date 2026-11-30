@@ -24,7 +24,7 @@ const LINKS = [
     color: "#e1306c"
   },
   {
-    title: "Facebook",
+    title: "Inovia club fntic | Ouargla",
     url: "https://www.facebook.com/share/1EP29zSFrR/",
     icon: "facebook",
     color: "#1877F2"

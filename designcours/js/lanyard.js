@@ -1134,7 +1134,7 @@ if (foilStrength > 0.0) {
         };
       };
 
-      const isCardAllOutside = body => {
+      const isCardMostlyOutside = (body, threshold = 0.85) => {
         const hw = layout.width / 2;
         const hh = layout.height / 2;
         let minX = Infinity, maxX = -Infinity;
@@ -1152,7 +1152,14 @@ if (foilStrength > 0.0) {
             if (scratch.d.y > maxY) maxY = scratch.d.y;
           }
         }
-        return maxX < -1 || minX > 1 || maxY < -1 || minY > 1;
+        const w = Math.max(0, maxX - minX);
+        const h = Math.max(0, maxY - minY);
+        const area = w * h;
+        if (area <= 1e-8) return true;
+        const overlapW = Math.max(0, Math.min(maxX, 1) - Math.max(minX, -1));
+        const overlapH = Math.max(0, Math.min(maxY, 1) - Math.max(minY, -1));
+        const visibleFraction = (overlapW * overlapH) / area;
+        return visibleFraction <= (1 - threshold);
       };
 
       const advanceFrontPhoto = () => {
@@ -1185,7 +1192,7 @@ if (foilStrength > 0.0) {
         render();
         const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
         if (photoList.length > 1 && hasInteracted) {
-          const outside = isCardAllOutside(body);
+          const outside = isCardMostlyOutside(body, 0.85);
           if (outside && !wasOutside) advanceFrontPhoto();
           wasOutside = outside;
         }

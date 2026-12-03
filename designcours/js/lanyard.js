@@ -1372,11 +1372,12 @@ if (foilStrength > 0.0) {
       container.appendChild(msg);
     };
 
+    const asset = (file) => new URL(`../../asset/${file}`, import.meta.url).href;
     const FRONT_PHOTOS = [
-      '../asset/5.png',
-      '../asset/21.png',
-      { src: '../asset/logo_transparent.png', fit: 'contain', color: '#F5FBF9' }
-      // Add more front photos here, e.g. '../asset/photo2.png'
+      asset('5.png'),
+      asset('21.png'),
+      { src: asset('logo_transparent.png'), fit: 'contain', color: '#F5FBF9' }
+      // Add more front photos here, e.g. asset('photo2.png')
     ];
 
     try {
@@ -1384,7 +1385,7 @@ if (foilStrength > 0.0) {
       const cleanup = mountLanyard(container, {
         frontImage: FRONT_PHOTOS[0],
         frontPhotos: FRONT_PHOTOS,
-        backImage: '../asset/21.png',
+        backImage: asset('21.png'),
         imageFit: 'cover',
         cardColor: '#06b6d4',
         orientation: 'portrait',
@@ -1393,7 +1394,7 @@ if (foilStrength > 0.0) {
         size: 0.64,
         anchor: 'right',
         strapLength: 0.4,
-        strapImage: '../asset/band.png',
+        strapImage: asset('band.png'),
         strapColor: '#ffffff',
         strapWidth: 0.75,
         metal: 'silver',

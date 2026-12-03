@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Join the InovAI Club — pull back the corner to reveal your invitation." />
+  <meta name="theme-color" content="#04376C" />
+  <title>InovAI Club</title>
+
+  <link rel="icon" type="image/png" href="../asset/logo_transparent.png" />
+  <link rel="apple-touch-icon" href="../asset/logo_transparent.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
+  <script src="js/page-peel.js?v=10" defer></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/*": "https://unpkg.com/three@0.160.0/examples/jsm/*"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="stage">
+    <header class="site-header">
+      <div class="site-brand">
+        <img src="../asset/logo_transparent.png" alt="InovAI Club" class="site-logo" />
+        <span class="site-wordmark"><span class="name-inov">Inov</span><span class="name-ai">AI</span></span>
+      </div>
+      <div class="org-logos">
+        <img src="../asset/univ.png" alt="University Kasdi Merbah Ouargla" class="org-logo" />
+        <img src="../asset/fac%20logo.png" alt="Faculty of New Technologies of Information and Communication" class="org-logo" />
+      </div>
+    </header>
+    <div class="paper-wrap" id="paperWrap" data-corner="BR" data-size="auto">
+      <!-- Card 2: light InovAI surface reveal underneath. -->
+      <div class="card-two">
+        <div class="bg-art card-two-bg" aria-hidden="true">
+          <span class="blob blob-one"></span>
+          <span class="blob blob-two"></span>
+          <span class="dots"></span>
+        </div>
+        <div class="card-two-copy" id="cardTwoCopy">
+          <h3>You're invited.</h3>
+          <p>Build with us.</p>
+        </div>
+        <button type="button" class="under-btn" id="sureBtn" disabled>Are you sure?</button>
+      </div>
+
+      <!-- Card 1: full-window InovAI page drawn by WebGL (with DOM fallback). -->
+      <div class="paper-shell">
+        <article class="paper" id="paper" tabindex="-1"
+                 aria-label="InovAI Club invitation page">
+          <div class="bg-art" aria-hidden="true">
+            <span class="blob blob-one"></span>
+            <span class="blob blob-two"></span>
+            <span class="dots"></span>
+          </div>
+          <div class="paper-inner">
+            <h1>Make things<br /><span class="accent-word">together.</span></h1>
+            <p class="copy">
+              A collective for people who design, code, and ship what they make.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <canvas class="peel-canvas" id="peelCanvas" aria-hidden="true"></canvas>
+
+      <!-- Accessible hit target aligned over the printed "JOIN US" button so the
+           visual button bends and curls with the page during the peel animation. -->
+      <button type="button" class="join-btn" id="joinBtn" aria-label="Join us">JOIN US</button>
+    </div>
+    <div class="card-two-lanyard" aria-hidden="true">
+      <div class="lanyard" id="lanyard"></div>
+    </div>
+  </main>
+  <script type="module" src="js/lanyard.js?v=10"></script>
+</body>
+</html>

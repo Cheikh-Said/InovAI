@@ -906,7 +906,7 @@ if (foilStrength > 0.0) {
         const mobile = vw < 500;
         return {
           ...s,
-          size: mobile ? Math.min(s.size, 0.52) : Math.min(s.size, 0.58),
+          size: mobile ? Math.min(s.size, 0.42) : Math.min(s.size, 0.5),
           anchor: s.anchor === 'right' || s.anchor === 'left' ? 'center' : s.anchor,
           strapLength: mobile ? Math.max(s.strapLength, 0.46) : Math.max(s.strapLength, 0.42)
         };

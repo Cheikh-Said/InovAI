@@ -200,7 +200,12 @@ if (foilStrength > 0.0) {
         const image = new Image();
         image.crossOrigin = 'anonymous';
         image.decoding = 'async';
-        image.onload = () => resolve(image);
+        image.onload = async () => {
+          if (image.decode) {
+            try { await image.decode(); } catch {}
+          }
+          resolve(image);
+        };
         image.onerror = () => resolve(null);
         image.src = url;
       });

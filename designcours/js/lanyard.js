@@ -1167,7 +1167,11 @@ if (foilStrength > 0.0) {
         const now = performance.now();
         if (now - lastPhotoSwap < 450) return false;
         lastPhotoSwap = now;
-        photoIndex = (photoIndex + 1) % photoList.length;
+        let nextIndex = Math.floor(Math.random() * photoList.length);
+        if (photoList.length > 1) {
+          while (nextIndex === photoIndex) nextIndex = Math.floor(Math.random() * photoList.length);
+        }
+        photoIndex = nextIndex;
         const next = resolvePhoto(photoList[photoIndex]);
         settingsRef.current.frontImage = next.src;
         settingsRef.current.imageFit = next.fit;

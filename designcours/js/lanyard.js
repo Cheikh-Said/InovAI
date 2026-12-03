@@ -1386,8 +1386,9 @@ if (foilStrength > 0.0) {
     const asset = (file) => new URL(`../../asset/${file}`, import.meta.url).href;
     const FRONT_PHOTOS = [
       asset('5.png'),
-      asset('21.png'),
-      { src: asset('logo_transparent.png'), fit: 'contain', color: '#F5FBF9' }
+      asset('1.png'),
+      asset('13.png'),
+      asset('15.png')
       // Add more front photos here, e.g. asset('photo2.png')
     ];
 

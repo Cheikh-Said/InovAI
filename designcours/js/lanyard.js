@@ -826,10 +826,6 @@ if (foilStrength > 0.0) {
       clampGroup.add(clampMesh, eyelet);
       scene.add(clampGroup);
 
-      cardGroup.visible = false;
-      band.visible = false;
-      clampGroup.visible = false;
-
       const sim = createSimulation();
       const controls = [];
       const mouth = new THREE.Vector3();
@@ -849,6 +845,7 @@ if (foilStrength > 0.0) {
       let hovering = false;
       let press = null;
       let imageToken = 0;
+      let assetsReady = false;
       const baseFit = settings.imageFit || 'cover';
       const baseCardColor = settings.cardColor || '#ffffff';
       const photoList = Array.isArray(settings.frontPhotos) && settings.frontPhotos.length
@@ -983,9 +980,11 @@ if (foilStrength > 0.0) {
             images.strap = strap;
             paintFaces();
             repaintStrap();
-            cardGroup.visible = true;
-            band.visible = true;
-            clampGroup.visible = true;
+            if (!assetsReady) {
+              assetsReady = true;
+              start();
+            }
+            render();
           });
         }
         const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
@@ -1194,7 +1193,7 @@ if (foilStrength > 0.0) {
       };
 
       const start = () => {
-        if (raf || !visible || !alive) return;
+        if (raf || !visible || !alive || !assetsReady) return;
         sim.calm = 0;
         last = performance.now();
         raf = requestAnimationFrame(tick);

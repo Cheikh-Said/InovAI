@@ -908,7 +908,7 @@ if (foilStrength > 0.0) {
           ...s,
           size: mobile ? Math.min(s.size, 0.42) : Math.min(s.size, 0.5),
           anchor: s.anchor === 'right' || s.anchor === 'left' ? 'center' : s.anchor,
-          strapLength: mobile ? Math.max(s.strapLength, 0.92) : Math.max(s.strapLength, 0.78)
+          strapLength: mobile ? Math.max(s.strapLength, 0.96) : Math.max(s.strapLength, 0.84)
         };
       };
 

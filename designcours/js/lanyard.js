@@ -877,7 +877,7 @@ if (foilStrength > 0.0) {
           backTexture.dispose();
         }
         paintFace(frontCanvas, images.front, color, s.imageFit);
-        paintFace(backCanvas, images.back || images.front, color, s.imageFit);
+        paintFace(backCanvas, images.front, color, s.imageFit);
         frontTexture.needsUpdate = true;
         backTexture.needsUpdate = true;
         start();
@@ -1195,11 +1195,6 @@ if (foilStrength > 0.0) {
         }
         render();
         const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
-        if (photoList.length > 1 && hasInteracted) {
-          const outside = isCardMostlyOutside(body, 0.85);
-          if (outside && !wasOutside) advanceFrontPhoto();
-          wasOutside = outside;
-        }
         if (visible && !resting) raf = requestAnimationFrame(tick);
       };
 
@@ -1301,7 +1296,10 @@ if (foilStrength > 0.0) {
       const onPointerUp = event => {
         if (!sim.grab) return;
         sim.grab = null;
-        if (press && event.type === 'pointerup' && performance.now() - press.time < 450) flip(press.point);
+        if (press && event.type === 'pointerup' && performance.now() - press.time < 450) {
+          flip(press.point);
+          advanceFrontPhoto();
+        }
         press = null;
         try { document.documentElement.releasePointerCapture(event.pointerId); } catch {}
         const canHover = hovering && event.pointerType !== 'touch';

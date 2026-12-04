@@ -208,7 +208,9 @@ body {
 
 .card-two-copy {
   position: absolute;
-  width: 176px;
+  right: clamp(24px, 6vw, 72px);
+  bottom: calc(clamp(24px, 5vw, 56px) + 74px);
+  width: min(184px, calc(100vw - 48px));
   text-align: center;
   color: var(--card2-text);
   pointer-events: none;
@@ -234,6 +236,8 @@ body {
 
 .under-btn {
   position: absolute;
+  right: clamp(24px, 6vw, 72px);
+  bottom: clamp(24px, 5vw, 56px);
   padding: 14px 28px;
   min-width: 184px;
   height: 54px;
@@ -321,6 +325,8 @@ body {
    "JOIN US" button so the visible button curls with the page on click. */
 .join-btn {
   position: absolute;
+  right: clamp(24px, 6vw, 72px);
+  bottom: clamp(24px, 5vw, 56px);
   z-index: 4;
   width: 184px;
   height: 54px;

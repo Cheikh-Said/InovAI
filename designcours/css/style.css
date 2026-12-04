@@ -188,7 +188,7 @@ body {
 .card-two-lanyard {
   position: absolute;
   inset: 0;
-  z-index: 10;
+  z-index: 30;
   pointer-events: none;
 }
 

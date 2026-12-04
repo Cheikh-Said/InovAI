@@ -403,7 +403,7 @@ body {
 
 .org-logo {
   display: block;
-  height: clamp(32px, 4.5vw, 52px);
+  height: clamp(44px, 7vw, 84px);
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 4px 10px rgba(0, 33, 74, 0.12));
